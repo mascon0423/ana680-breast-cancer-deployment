@@ -73,9 +73,9 @@ or an untrusted download. The app checks the model checksum before loading it.
 
 ## Why Render meets the assignment requirements
 
-The instructor permits equivalent hosting platforms. I chose Render as the permitted alternative to the original hosting platform because
-its free Python web service runs the same Flask form, saved XGBoost model and
-Gunicorn server specified for this project. A public HTTPS address lets the
+I chose Render because its free Python service runs the Flask form, saved
+XGBoost model and Gunicorn server together. It also supports automatic
+deployments after GitHub Actions passes. A public HTTPS address lets the
 instructor test predictions without installing Python. The free service sleeps
 after 15 minutes of inactivity. Allow about a minute for the first request.
 
@@ -92,8 +92,10 @@ after 15 minutes of inactivity. Allow about a minute for the first request.
    including the initial deployment. Gunicorn starts one worker on Render's
    assigned port. Render checks `/health` before routing traffic to the release.
 
-To reproduce the deployment, connect the GitHub repository to Render, choose
-**New → Blueprint**, select `main` and use the root `render.yaml`. Review the
+To reproduce the deployment, [connect GitHub to Render](https://render.com/docs/git-provider)
+and grant the Render GitHub App access to this repository so it can receive
+pushes and CI results. In Render, choose **New → Blueprint**, select `main`
+and use the root `render.yaml`. Review the
 plan for one free web service before applying it. For a separate installation,
 choose a unique service name. The Blueprint sets the start command directly.
 Linux uses `xgboost-cpu` to avoid installing GPU libraries.
