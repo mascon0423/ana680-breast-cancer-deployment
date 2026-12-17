@@ -4,10 +4,16 @@ GitHub repository
 https://github.com/mascon0423/ana680-breast-cancer-deployment
 
 Render application
-Pending live deployment and verification.
+https://ana680-breast-cancer-mascon0423-wgbf.onrender.com
 
-I used Render’s free Python web service to host the Flask application. GitHub
-Actions tests the saved XGBoost classifier and Flask routes. Render is configured
+Please allow about a minute for the free service to wake up after inactivity.
+
+I selected Render as an approved alternative because its free Python service
+hosts the Flask application and supports automated deployment.
+GitHub Actions tests the saved XGBoost classifier and Flask routes. Render is configured
 to deploy updates from main after the checks pass. The model correctly classified
 166 of 171 held-out records (97.08%). The README includes example inputs and
 expected results for testing the live application.
+
+Live validation passed for both example predictions and the health endpoint.
+The app also rejected out-of-range scores with HTTP 400.

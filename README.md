@@ -1,5 +1,7 @@
 # ANA 680: Breast Cancer Model Deployment
 
+[Open the live Flask application](https://ana680-breast-cancer-mascon0423-wgbf.onrender.com) · [GitHub Actions](https://github.com/mascon0423/ana680-breast-cancer-deployment/actions)
+
 This assignment retrains the best classifier from Assignment 1, saves it as
 `model.pkl`, and serves predictions through a Flask form. GitHub Actions tests each proposed change. Render hosts the
 Flask application and deploys updates from main when CI passes. See
@@ -71,7 +73,7 @@ or an untrusted download. The app checks the model checksum before loading it.
 
 ## Why Render meets the assignment requirements
 
-The instructor permits equivalent hosting platforms. I chose Render because
+The instructor permits equivalent hosting platforms. I chose Render as the permitted alternative to the original hosting platform because
 its free Python web service runs the same Flask form, saved XGBoost model and
 Gunicorn server specified for this project. A public HTTPS address lets the
 instructor test predictions without installing Python. The free service sleeps
