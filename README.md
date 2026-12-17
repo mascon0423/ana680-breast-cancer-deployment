@@ -2,10 +2,12 @@
 
 [Open the live Flask application](https://ana680-breast-cancer-mascon0423-wgbf.onrender.com) · [GitHub Actions](https://github.com/mascon0423/ana680-breast-cancer-deployment/actions)
 
-This assignment retrains the best classifier from Assignment 1, saves it as
-`model.pkl`, and serves predictions through a Flask form. GitHub Actions tests each proposed change. Render hosts the
-Flask application and deploys updates from main when CI passes. See
-`SUBMISSION.txt` for the submission links.
+This project retrains XGBoost, the most accurate classifier from Assignment 1,
+and saves it as `model.pkl`. Flask loads the saved model and serves predictions
+through a web form. GitHub Actions tests each change to `main`. Render hosts
+the application and is configured to deploy updates after those checks pass.
+
+[Submission links](SUBMISSION.txt) · [Live health check](https://ana680-breast-cancer-mascon0423-wgbf.onrender.com/health)
 
 ## Model selection and data
 
