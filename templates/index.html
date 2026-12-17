@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breast Cancer Classifier — ANA 680</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="course">ANA 680</p>
+      <h1>Breast Cancer Classifier</h1>
+      <p class="introduction">Enter the nine cytology scores to get a model prediction.</p>
+    </header>
+
+    {% if error %}
+    <section class="feedback feedback-error" role="alert" aria-labelledby="error-heading">
+      <h2 id="error-heading">Check your entries</h2>
+      <p>{{ error }}</p>
+    </section>
+    {% endif %}
+
+    {% if prediction %}
+    <section class="feedback prediction" aria-labelledby="prediction-heading" aria-live="polite">
+      <h2 id="prediction-heading">Model prediction</h2>
+      <p class="prediction-value">{{ prediction }}</p>
+    </section>
+    {% endif %}
+
+    <section class="form-card" aria-labelledby="scores-heading">
+      <div class="card-header">
+        <h2 id="scores-heading">Cytology scores</h2>
+        <p id="score-help">All fields are required. Each score must be a whole number from 1 to 10.</p>
+      </div>
+      <form action="{{ url_for('predict') }}" method="post">
+        <div class="fields">
+          {% for field in fields %}
+          <div class="field">
+            <label for="{{ field.name }}">{{ field.label }}</label>
+            <input
+              type="number"
+              id="{{ field.name }}"
+              name="{{ field.name }}"
+              value="{{ values.get(field.name, '5') }}"
+              min="1"
+              max="10"
+              step="1"
+              inputmode="numeric"
+              aria-describedby="score-help"
+              required
+            >
+          </div>
+          {% endfor %}
+        </div>
+        <div class="form-actions">
+          <button type="submit">Get prediction</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="page-footer">
+      <p>Educational demonstration using historical UCI data. This is not a medical diagnosis.</p>
+    </footer>
+  </main>
+</body>
+</html>

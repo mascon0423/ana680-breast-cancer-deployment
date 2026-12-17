@@ -1,0 +1,8 @@
+ANA 680: Flask / GitHub Actions / Heroku deployment
+
+GitHub project repository: https://github.com/mascon0423/ana680-breast-cancer-deployment
+Heroku application URL: Not deployed yet; Heroku sign-in and an approved existing dyno plan are required.
+
+Local model and Flask tests passed. The saved XGBoost model reproduces 97.08% accuracy on the original holdout.
+All application and CI/CD source files are stored in the GitHub repository.
+This file will be updated with the verified Heroku URL after deployment.

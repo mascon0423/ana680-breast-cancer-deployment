@@ -1,0 +1,47 @@
+{
+  "algorithm": "XGBoost",
+  "features": [
+    "clump_thickness",
+    "uniformity_cell_size",
+    "uniformity_cell_shape",
+    "marginal_adhesion",
+    "single_epithelial_cell_size",
+    "bare_nuclei",
+    "bland_chromatin",
+    "normal_nucleoli",
+    "mitoses"
+  ],
+  "class_mapping": {
+    "0": "benign (2)",
+    "1": "malignant (4)"
+  },
+  "raw_rows": 699,
+  "complete_rows": 683,
+  "removed_missing_rows": 16,
+  "training_rows": 512,
+  "test_rows": 171,
+  "test_size": 0.25,
+  "random_state": 42,
+  "accuracy": 0.9707602339181286,
+  "confusion_matrix": [
+    [
+      106,
+      5
+    ],
+    [
+      0,
+      60
+    ]
+  ],
+  "model_sha256": "c8b7325b581a0ceb4ff512b49ecd02d9994af0a0bcf7db0b23f006a635a63ff3",
+  "dataset_sha256": "402c585309c399237740f635ef9919dc512cca12cbeb20de5e563a4593f22b64",
+  "versions": {
+    "Python": "3.12.8",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0"
+  },
+  "source": "https://doi.org/10.24432/C5HP4Z",
+  "selection": "Highest Assignment 1 holdout accuracy; original settings retained without augmentation or hyperparameter tuning."
+}
