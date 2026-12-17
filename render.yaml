@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ana680-breast-cancer-mascon0423
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: python -m pip install -r requirements.txt && python -m unittest discover -s tests -v
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 60 --access-logfile - --error-logfile -
+    healthCheckPath: /health

@@ -1,10 +1,9 @@
 # ANA 680: Breast Cancer Model Deployment
 
 This assignment retrains the best classifier from Assignment 1, saves it as
-`model.pkl`, and serves predictions through a Flask form. GitHub Actions tests
-the versioned model and application before deploying to the configured Heroku
-app. The two addresses requested for submission are recorded in `SUBMISSION.txt`
-after their existence and deployment status are verified.
+`model.pkl`, and serves predictions through a Flask form. GitHub Actions tests each proposed change. Render hosts the
+Flask application and deploys updates from main when CI passes. See
+`SUBMISSION.txt` for the submission links.
 
 ## Model selection and data
 
@@ -39,14 +38,15 @@ repeated sample codes and duplicate records were retained as in Assignment 1.
   package versions, and evaluation results.
 - `app.py` and `model_config.py`: Flask routes, input validation, and class labels.
 - `templates/index.html` and `static/style.css`: accessible nine-input form.
-- `.github/workflows/deploy.yaml`: tests and Heroku deployment workflow.
-- `Procfile`: production Gunicorn process.
+- `.github/workflows/deploy.yaml`: GitHub Actions checks required for deployment.
+- `render.yaml`: free web service, build, start, health check and deployment trigger.
+- `Procfile`: portable copy of the Gunicorn command in `render.yaml`.
 - `requirements.txt` and `.python-version`: pinned dependencies and Python 3.12.
 - `tests/test_app.py`: runnable model and application contract checks.
 
 ## Local setup and PyCharm
 
-Use Python 3.12, which is supported by Heroku and by the pinned ML packages:
+Use Python 3.12, which is supported by Render and by the pinned ML packages:
 
 ```bash
 python3.12 -m venv .venv
@@ -69,47 +69,46 @@ loads the saved model at startup; it does not retrain on each request. Pickle
 files must come only from this trusted training code, never from a user upload
 or an untrusted download. The app checks the model checksum before loading it.
 
-## GitHub Actions and Heroku
+## Why Render meets the assignment requirements
 
-The workflow runs the tests on pushes and pull requests to `main`. Deployment
-requires a successful test job and a trusted `main` push or manual workflow run.
-Pull requests cannot run the deployment job. The official actions are pinned
-to immutable commit SHAs and the Heroku CLI version is pinned.
+The instructor permits equivalent hosting platforms. I chose Render because
+its free Python web service runs the same Flask form, saved XGBoost model and
+Gunicorn server specified for this project. A public HTTPS address lets the
+instructor test predictions without installing Python. The free service sleeps
+after 15 minutes of inactivity. Allow about a minute for the first request.
 
-Configure these repository Actions settings after connecting the intended
-Heroku app:
+## Continuous integration and deployment
 
-- Variable `HEROKU_APP_NAME`: the actual existing Heroku app name.
-- Secret `HEROKU_API_KEY`: a Heroku deployment authorization. Keep it in GitHub
-  Actions secrets; do not put it in code, this README, or a submission document.
-  Ordinary Heroku OAuth authorizations are not restricted to one app; use an
-  expiring dedicated authorization and revoke it after the course if appropriate.
+1. GitHub Actions installs the pinned packages on Linux and runs eight tests on
+   pull requests and pushes to `main`. The tests check model integrity, class
+   labels, valid predictions, invalid inputs and the health endpoint.
+2. Render's **After CI Checks Pass** setting (`autoDeployTrigger: checksPass`)
+   gates new deployments on the GitHub checks for the linked branch. Pull
+   requests run tests without changing the production app. Render handles CD
+   directly, so GitHub Actions needs no hosting credentials.
+3. Render installs the dependencies and repeats the tests during the build,
+   including the initial deployment. Gunicorn starts one worker on Render's
+   assigned port. Render checks `/health` before routing traffic to the release.
 
-When the app variable is unset, deployment is skipped while tests still run.
-After configuring it, run the workflow manually or push the next tested commit.
-The deploy job uses the official CLI to push `HEAD:main` to Heroku, then checks
-`/health` and a known prediction. GitHub secrets are passed through environment
-variables and are never printed by the workflow.
+To reproduce the deployment, connect the GitHub repository to Render, choose
+**New → Blueprint**, select `main` and use the root `render.yaml`. Review the
+plan for one free web service before applying it. For a separate installation,
+choose a unique service name. The Blueprint sets the start command directly.
+Linux uses `xgboost-cpu` to avoid installing GPU libraries.
 
-This application targets a standard Heroku Cedar app using `heroku/python`.
-Use the repository root as the app root so Heroku finds `Procfile`,
-`requirements.txt`, and `.python-version`. A suitable Heroku account and dyno
-plan or student credits are required; this project does not subscribe to a paid
-plan or change an account's billing configuration automatically.
+## Verify the deployed model
 
-Linux (Heroku and GitHub Actions) installs the official `xgboost-cpu` 3.2.0
-package to avoid unnecessary GPU libraries. Other platforms install `xgboost`
-3.2.0. Both provide the `xgboost` module. The Linux CI job checks that the saved
-pickle loads and produces the expected classifications in that environment.
+Visit the public URL, then enter these scores in form order and submit.
 
-The deployment uses scikit-learn 1.5.2 to address the advisory affecting the
-older 1.4.2 package used for Assignment 1. The XGBoost settings and dataset split
-are retained, and the model is regenerated with the deployment dependencies.
+| Input scores | Expected result |
+| --- | --- |
+| 5, 1, 1, 1, 2, 1, 3, 1, 1 | Benign (2) |
+| 8, 10, 10, 8, 7, 10, 9, 7, 1 | Malignant (4) |
 
-For an unsuccessful release, inspect the Actions job and Heroku application
-logs. Restore the last working Heroku release with `heroku releases:rollback
---app APP_NAME`, then correct the code and redeploy through the tested workflow.
-No database migrations or persistent patient records are part of this app.
+Append `/health` to the URL to check for status `ok` and model `XGBoost`.
+Compare the deployed commit in Render Events with the successful GitHub Actions
+run. If a release fails, inspect the build and runtime logs. Revert the faulty
+commit on GitHub and let the corrected version pass CI and redeploy.
 
 ## Educational use
 
@@ -124,7 +123,8 @@ Wolberg, W. (1990). *Breast Cancer Wisconsin (Original)* [Data set].
 UCI Machine Learning Repository. https://doi.org/10.24432/C5HP4Z
 Dataset license: CC BY 4.0, as listed by UCI.
 
-- https://devcenter.heroku.com/articles/python-support
-- https://devcenter.heroku.com/articles/python-gunicorn
-- https://devcenter.heroku.com/articles/git
-- https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+- https://render.com/docs/deploy-flask
+- https://render.com/docs/blueprint-spec
+- https://render.com/docs/deploys
+- https://render.com/docs/free
+- https://docs.github.com/en/actions

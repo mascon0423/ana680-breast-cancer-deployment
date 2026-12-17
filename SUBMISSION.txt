@@ -1,8 +1,13 @@
-ANA 680: Flask / GitHub Actions / Heroku deployment
+ANA 680 Assignment 3 — Flask, GitHub Actions and Render
 
-GitHub project repository: https://github.com/mascon0423/ana680-breast-cancer-deployment
-Heroku application URL: Not deployed yet; Heroku sign-in and an approved existing dyno plan are required.
+GitHub repository
+https://github.com/mascon0423/ana680-breast-cancer-deployment
 
-Local model and Flask tests passed. The saved XGBoost model reproduces 97.08% accuracy on the original holdout.
-All application and CI/CD source files are stored in the GitHub repository.
-This file will be updated with the verified Heroku URL after deployment.
+Render application
+Pending live deployment and verification.
+
+I used Render’s free Python web service to host the Flask application. GitHub
+Actions tests the saved XGBoost classifier and Flask routes. Render is configured
+to deploy updates from main after the checks pass. The model correctly classified
+166 of 171 held-out records (97.08%). The README includes example inputs and
+expected results for testing the live application.
